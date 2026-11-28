@@ -1,0 +1,47 @@
+# Ferdigdefinerte printer-profiler for CuraEngine CLI-slicing.
+# Brukes av .github/scripts/slice_designs.py og valgfri slicing i deploy.yml.
+
+default_settings:
+  # Standard printinnstillinger
+  layer_height: 0.15
+  infill_sparse_density: 40
+  adhesion_type: brim
+  support_enable: true
+  support_type: buildplate
+  wall_line_count: 2
+  top_layers: 4
+  bottom_layers: 4
+  material_print_temperature: 200
+  material_bed_temperature: 60
+
+  # Sentrering på byggeplate
+  center_object: true
+  machine_center_is_zero: false
+  mesh_position_x: 61.5
+  mesh_position_y: 61.5
+
+  # Påkrevde fallback-innstillinger for CuraEngine 5.x
+  roofing_layer_count: 1
+  flooring_layer_count: 1
+  support_z_seam_away_from_model: 1
+  support_z_seam_min_distance: 1.0
+  lightning_infill_support_angle: 40
+  scarf_joint_seam_end_height_ratio: 0
+  reset_flow_duration: 2.0
+
+printers:
+  ultimaker2_plus:
+    name: "Ultimaker 2+"
+    definition: ultimaker2_plus.def.json
+    extruder: ultimaker2_plus_extruder_0.def.json
+    settings:
+      mesh_position_x: 61.5
+      mesh_position_y: 61.5
+
+  ultimaker2_plus_connect:
+    name: "Ultimaker 2+ Connect"
+    definition: ultimaker2_plus_connect.def.json
+    extruder: ultimaker2_plus_connect_extruder_0.def.json
+    settings:
+      mesh_position_x: 61.5
+      mesh_position_y: 60.0

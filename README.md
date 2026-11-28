@@ -19,9 +19,12 @@ Samling av parametriske 3D-modeller og deler laget med **SolidCraft** for 3D-pri
 │   ├── schemas/deploy.schema.json       # JSON Schema for validering av deploy.yml
 │   ├── scripts/
 │   │   ├── build_designs.py             # Byggeskript som kjører solidcraft-cli
+│   │   ├── slice_designs.py             # CLI-slicing til G-code med CuraEngine
 │   │   ├── check_design_docs.py         # PR-sjekk av README.md og oppdaterte bilder
 │   │   ├── check_version_bump.py        # PR-sjekk av SemVer-bump i deploy.yml
 │   │   └── make_gallery.py              # Lager animert .webp-karusell av bilder
+│   ├── slicer/
+│   │   └── printers.yml                 # Ferdigdefinerte printer-presets (Ultimaker 2+ m.fl.)
 │   ├── templates/DESIGN_README.md       # Felles README-mal for alle design
 │   └── workflows/deploy-designs.yml     # GitHub Action for PR-artefakter og Releases
 ├── designs/
@@ -75,6 +78,50 @@ python3 .github/scripts/build_designs.py designs/motor-sleeve/deploy.yml
 ```
 
 De genererte filene havner i `dist/<name>-<version>/` (som er ignorert av Git).
+
+---
+
+## Slicing fra kommandolinjen (UltiMaker CuraEngine)
+
+Repoet støtter slicing av `.stl`-filer til `.gcode` via CuraEngine CLI (`.github/scripts/slice_designs.py`), og finner automatisk din lokale `UltiMaker-Cura-*.AppImage` (eller systeminstallert `CuraEngine`).
+
+### Tilgjengelige printer-presets (`.github/slicer/printers.yml`)
+- `ultimaker2_plus` (**Ultimaker 2+**)
+- `ultimaker2_plus_connect` (**Ultimaker 2+ Connect**)
+
+Standardinnstillinger: `0.15 mm` laghøyde, `40%` infill, `brim` og `support` (`buildplate`).
+
+### Eksempler på bruk
+
+```bash
+# List konfigurerte printere
+python3 .github/scripts/slice_designs.py --list-printers
+
+# Slice én eller flere STL-filer
+python3 .github/scripts/slice_designs.py dist/motor-sleeve-0.0.6/*.stl --printer ultimaker2_plus
+
+# Slice med overstyrte innstillinger
+python3 .github/scripts/slice_designs.py dist/lilygo-tcall-0.0.1/lilygo-tcall-0.0.1-Box.stl \
+  --printer ultimaker2_plus_connect --layer-height 0.2 --infill 20 --no-support
+
+# Bygg og slice et design i én kommando
+python3 .github/scripts/build_designs.py designs/motor-sleeve/deploy.yml --slice --printer ultimaker2_plus
+```
+
+### Valgfri automatisk slicing i `deploy.yml`
+Du kan legge til et valgfritt `slice`-felt i `deploy.yml` (på toppnivå og/eller per `piece`, på samme måte som `params`). Når `slice` er konfigurert, vil både `build_designs.py` og GitHub Actions automatisk generere `.gcode`-filer for de valgte printerne:
+
+```yaml
+slice:
+  printers:
+    - ultimaker2_plus
+    - ultimaker2_plus_connect
+  settings:
+    layer_height: 0.15
+    infill_sparse_density: 40
+    adhesion_type: brim
+    support_enable: true
+```
 
 ---
 

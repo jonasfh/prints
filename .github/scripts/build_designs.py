@@ -97,7 +97,12 @@ def format_release_notes(
     return "\n".join(lines)
 
 
-def build_manifest(manifest_path: Path, out_root: Path) -> dict[str, Any]:
+def build_manifest(
+    manifest_path: Path,
+    out_root: Path,
+    slice_enabled: bool = False,
+    cli_printers: list[str] | None = None,
+) -> dict[str, Any]:
     """Process a single deploy.yml manifest and run solidcraft-cli for each piece."""
     manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
@@ -115,8 +120,16 @@ def build_manifest(manifest_path: Path, out_root: Path) -> dict[str, Any]:
     all_files: list[Path] = []
     note_rows: list[dict[str, Any]] = []
 
+    has_slice_config = bool(
+        (manifest.get("slice") or {}).get("printers")
+        or any((p.get("slice") or {}).get("printers") for p in (manifest.get("pieces") or []))
+    )
+    should_slice = slice_enabled or has_slice_config
+
     for piece in manifest.get("pieces") or []:
         piece_formats = [str(f) for f in (piece.get("formats") or default_formats)]
+        if should_slice and "stl" not in piece_formats:
+            piece_formats = [*piece_formats, "stl"]
         commands, exported = build_command_script(
             piece=piece,
             formats=piece_formats,
@@ -157,6 +170,35 @@ def build_manifest(manifest_path: Path, out_root: Path) -> dict[str, Any]:
                 }
             )
 
+    if should_slice:
+        from slice_designs import load_printers_config, resolve_cura_runtime, slice_from_manifest
+
+        slicer_config = load_printers_config()
+        printers = cli_printers or (
+            None if has_slice_config else list((slicer_config.get("printers") or {}).keys())[:1]
+        )
+        with resolve_cura_runtime() as (appdir, engine_bin):
+            assert engine_bin is not None
+            sliced = slice_from_manifest(
+                manifest_path=manifest_path,
+                dist_root=out_root,
+                appdir=appdir,
+                engine_bin=engine_bin,
+                config=slicer_config,
+                cli_printers=printers,
+            )
+        for item in sliced:
+            gcode_path = Path(item["gcode"])
+            all_files.append(gcode_path)
+            time_str = f" ({item['print_time']})" if item.get("print_time") else ""
+            note_rows.append(
+                {
+                    "file": f"{gcode_path.name}{time_str}",
+                    "body": item["printer"],
+                    "params": {},
+                }
+            )
+
     notes_path = design_out_dir / "release-notes.md"
     notes_path.write_text(
         format_release_notes(name, version, note_rows), encoding="utf-8"
@@ -186,9 +228,28 @@ def main(argv: list[str] | None = None) -> int:
         default=Path("dist"),
         help="Root output directory for exported meshes (default: dist).",
     )
+    parser.add_argument(
+        "--slice",
+        action="store_true",
+        help="Slice exported STLs to G-code using CuraEngine.",
+    )
+    parser.add_argument(
+        "--printer",
+        "-p",
+        nargs="+",
+        help="Printer preset(s) to slice for when --slice is enabled.",
+    )
     args = parser.parse_args(argv)
 
-    builds = [build_manifest(m.resolve(), args.out_dir.resolve()) for m in args.manifests]
+    builds = [
+        build_manifest(
+            m.resolve(),
+            args.out_dir.resolve(),
+            slice_enabled=args.slice,
+            cli_printers=args.printer,
+        )
+        for m in args.manifests
+    ]
     args.out_dir.mkdir(parents=True, exist_ok=True)
     summary_path = args.out_dir / "builds.json"
     summary_path.write_text(json.dumps(builds, indent=2), encoding="utf-8")
