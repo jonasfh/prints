@@ -126,14 +126,24 @@ jobs:
           sudo apt-get install -y /tmp/solidcraft.deb
           rm -f /tmp/solidcraft.deb
 
+      - name: Cache UltiMaker Cura AppImage (when slice is configured)
+        if: steps.changed.outputs.has_manifests == 'true' && steps.changed.outputs.needs_cura == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/opt/ultimaker
+          key: cura-5.13.0-linux-x64
+
       - name: Install UltiMaker Cura AppImage (when slice is configured)
         if: steps.changed.outputs.has_manifests == 'true' && steps.changed.outputs.needs_cura == 'true'
         run: |
           set -euo pipefail
           mkdir -p "$HOME/opt/ultimaker"
-          curl -fsSL -o "$HOME/opt/ultimaker/UltiMaker-Cura-5.13.0-linux-X64.AppImage" \
-            https://github.com/Ultimaker/Cura/releases/download/5.13.0/UltiMaker-Cura-5.13.0-linux-X64.AppImage
-          chmod +x "$HOME/opt/ultimaker/UltiMaker-Cura-5.13.0-linux-X64.AppImage"
+          appimage="$HOME/opt/ultimaker/UltiMaker-Cura-5.13.0-linux-X64.AppImage"
+          if [[ ! -f "$appimage" ]]; then
+            curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors -o "$appimage" \
+              https://github.com/Ultimaker/Cura/releases/download/5.13.0/UltiMaker-Cura-5.13.0-linux-X64.AppImage
+            chmod +x "$appimage"
+          fi
 
       - name: Build design exports
         if: steps.changed.outputs.has_manifests == 'true'
