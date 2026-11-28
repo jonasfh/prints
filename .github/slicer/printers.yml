@@ -34,6 +34,7 @@ printers:
     name: "Ultimaker 2+"
     definition: ultimaker2_plus.def.json
     extruder: ultimaker2_plus_extruder_0.def.json
+    format: gcode
     settings:
       mesh_position_x: 61.5
       mesh_position_y: 61.5
@@ -42,6 +43,7 @@ printers:
     name: "Ultimaker 2+ Connect"
     definition: ultimaker2_plus_connect.def.json
     extruder: ultimaker2_plus_connect_extruder_0.def.json
+    format: ufp
     settings:
       mesh_position_x: 61.5
       mesh_position_y: 60.0

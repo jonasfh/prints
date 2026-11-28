@@ -188,12 +188,12 @@ def build_manifest(
                 cli_printers=printers,
             )
         for item in sliced:
-            gcode_path = Path(item["gcode"])
-            all_files.append(gcode_path)
+            out_path = Path(item.get("output") or item["gcode"])
+            all_files.append(out_path)
             time_str = f" ({item['print_time']})" if item.get("print_time") else ""
             note_rows.append(
                 {
-                    "file": f"{gcode_path.name}{time_str}",
+                    "file": f"{out_path.name}{time_str}",
                     "body": item["printer"],
                     "params": {},
                 }
