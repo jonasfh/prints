@@ -27,16 +27,18 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Find changed design manifests
+      - name: Find changed designs and manifests
         id: changed
         shell: bash
         run: |
           set -euo pipefail
           manifests=()
+          changed_dirs=()
 
           if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
             while IFS= read -r f; do
               manifests+=("$f")
+              changed_dirs+=("$(dirname "$f")")
             done < <(find designs -maxdepth 2 \( -name 'deploy.yml' -o -name 'deploy.yaml' \) | sort)
           else
             if [[ "${{ github.event_name }}" == "pull_request" ]]; then
@@ -55,20 +57,43 @@ jobs:
 
             dirs=$(echo "$changed_files" | awk -F/ 'NF>=2 {print $1 "/" $2}' | sort -u)
             for d in $dirs; do
-              if [[ -f "$d/deploy.yml" ]]; then
-                manifests+=("$d/deploy.yml")
-              elif [[ -f "$d/deploy.yaml" ]]; then
-                manifests+=("$d/deploy.yaml")
+              [[ -d "$d" ]] && changed_dirs+=("$d")
+              # Only require version bump / export build when CAD sources or deploy.yml changed
+              if echo "$changed_files" | grep -qE "^${d}/(.*\.(sc|json)|deploy\.ya?ml)$"; then
+                if [[ -f "$d/deploy.yml" ]]; then
+                  manifests+=("$d/deploy.yml")
+                elif [[ -f "$d/deploy.yaml" ]]; then
+                  manifests+=("$d/deploy.yaml")
+                fi
               fi
             done
           fi
 
           echo "manifests=${manifests[*]}" >> "$GITHUB_OUTPUT"
+          echo "changed_dirs=${changed_dirs[*]}" >> "$GITHUB_OUTPUT"
           if [[ ${#manifests[@]} -gt 0 ]]; then
             echo "has_manifests=true" >> "$GITHUB_OUTPUT"
           else
             echo "has_manifests=false" >> "$GITHUB_OUTPUT"
           fi
+          if [[ ${#changed_dirs[@]} -gt 0 ]]; then
+            echo "has_changed_dirs=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_changed_dirs=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Verify design README and updated preview image
+        if: steps.changed.outputs.has_changed_dirs == 'true' && github.event_name == 'pull_request'
+        run: |
+          set -euo pipefail
+          skip_flag=""
+          if [[ "${{ contains(github.event.pull_request.labels.*.name, 'skip-image-check') }}" == "true" ]]; then
+            skip_flag="--skip-image-check"
+          fi
+          python3 .github/scripts/check_design_docs.py \
+            --base "${{ github.event.pull_request.base.sha }}" \
+            $skip_flag \
+            ${{ steps.changed.outputs.changed_dirs }}
 
       - name: Install Python dependencies
         if: steps.changed.outputs.has_manifests == 'true'

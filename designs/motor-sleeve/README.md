@@ -1,0 +1,23 @@
+# Motor Sleeve (Johnson 9.9Hp)
+
+![Forhåndsvisning](images/preview.png)
+
+## Beskrivelse
+Todelt hylse med sammenlåsende fingre og kulelåser for en gammel **Johnson 9.9Hp utenbordsmotor fra 90-tallet**.
+
+Designet er parametrisk slik at indre diameter (`ID`) enkelt kan tilpasses ulike akslinger/rør via [`deploy.yml`](deploy.yml) (`14 mm` og `15 mm` varianter bygges automatisk).
+
+## Parametre
+| Parameter | Standardverdi | Beskrivelse |
+| --- | --- | --- |
+| `ID` | `14 mm` / `15 mm` | Indre diameter på hylsen (konfigurert per variant i `deploy.yml`) |
+
+## Print-anbefalinger
+- **Materiale:** PETG, ASA eller Nylon (bør tåle fukt og utendørs bruk på båtmotor)
+- **Lagtykkelse:** 0.16–0.20 mm (for presis pasning i fingre og kulelåser)
+- **Støtte (supports):** Nei
+- **Fyll (infill):** 30–50 % (mekanisk belastet del)
+
+## Filer
+- Kildefil: [`motor-sleeve.sc`](motor-sleeve.sc)
+- Deploy-manifest: [`deploy.yml`](deploy.yml)
