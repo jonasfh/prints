@@ -82,6 +82,15 @@ jobs:
             echo "has_changed_dirs=false" >> "$GITHUB_OUTPUT"
           fi
 
+          needs_cura=false
+          for m in "${manifests[@]}"; do
+            if grep -qE '^\s*slice:' "$m"; then
+              needs_cura=true
+              break
+            fi
+          done
+          echo "needs_cura=${needs_cura}" >> "$GITHUB_OUTPUT"
+
       - name: Install Python dependencies
         if: steps.changed.outputs.has_manifests == 'true' || steps.changed.outputs.has_changed_dirs == 'true'
         run: python3 -m pip install --quiet pyyaml jsonschema
@@ -116,6 +125,15 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y /tmp/solidcraft.deb
           rm -f /tmp/solidcraft.deb
+
+      - name: Install UltiMaker Cura AppImage (when slice is configured)
+        if: steps.changed.outputs.has_manifests == 'true' && steps.changed.outputs.needs_cura == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/opt/ultimaker"
+          curl -fsSL -o "$HOME/opt/ultimaker/UltiMaker-Cura-5.13.0-linux-X64.AppImage" \
+            https://github.com/Ultimaker/Cura/releases/download/5.13.0/UltiMaker-Cura-5.13.0-linux-X64.AppImage
+          chmod +x "$HOME/opt/ultimaker/UltiMaker-Cura-5.13.0-linux-X64.AppImage"
 
       - name: Build design exports
         if: steps.changed.outputs.has_manifests == 'true'
