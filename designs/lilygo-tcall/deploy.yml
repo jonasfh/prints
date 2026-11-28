@@ -7,3 +7,5 @@ formats:
   - 3mf
 pieces:
   - body: Box
+    params:
+      pin_fit: .05 mm
