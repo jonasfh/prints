@@ -18,12 +18,13 @@ Where 3D CAD / SolidCraft-specific rules below conflict with general software-pr
 - This repository stores parametric 3D designs intended for potential 3D printing.
 - Organize projects cleanly under `designs/<project-name>/` (or follow existing folder conventions once established):
   - **Source designs:** `.sc` (SolidCraft container, default) or `.json` when plain JSON is explicitly desired.
-  - **Documentation:** `README.md` following `.github/templates/DESIGN_README.md`.
-  - **Images:** `images/preview.png` (main preview render) and any extra/reference images under `images/` (optionally combined into an animated `images/gallery.webp` via `python3 .github/scripts/make_gallery.py`).
+  - **Documentation:** `README.md` following `.github/templates/DESIGN_README.md` (see `.agents/skills/design-readme/SKILL.md`).
+  - **Images:** `images/preview.png` (main preview render) and any extra/reference images under `images/` (optionally combined into an animated `images/gallery.webp` via `.agents/skills/design-gallery/SKILL.md` / `python3 .github/scripts/make_gallery.py`).
+  - **Deploy manifest (required):** `deploy.yml` following `.github/schemas/deploy.schema.json` (see `.agents/skills/design-deploy/SKILL.md`).
   - **Print exports:** `.3mf` (preferred for slicers) or `.stl`.
   - **CAD interchange:** `.step` / `.stp`.
 - Keep designs **parametric**: expose key dimensions, wall thicknesses, and print clearances/tolerances as named parameters so parts can be tuned easily after test prints.
-- Whenever you add a new design folder, also add it to the **Design i repoet** table in the root `README.md`.
+- Whenever you add a new design folder, also add it to the **Design i repoet** table in the root `README.md` (including its `Siste release` link).
 
 ## SolidCraft MCP Workflow
 
@@ -66,6 +67,6 @@ Where 3D CAD / SolidCraft-specific rules below conflict with general software-pr
 
 - Save native files with `save` (`.sc` by default). Note that SolidCraft MCP restricts saving to allowed directories (the opened/saved design folder, recovery folder, or paths configured via `--allow-path`).
 - Export print-ready meshes using `export` (prefer `.3mf` or binary `.stl`) only when requested or when wrapping up a completed part.
-- For automated CI exports, each design folder may include a `deploy.yml` manifest (with `name`, `version`, `source`, `formats`, and `pieces` with optional `label` and `params`). Changes to `designs/` trigger `.github/workflows/deploy-designs.yml` on PRs (artifacts) and `main` (GitHub Releases).
+- For automated CI exports, every design folder **must** include a `deploy.yml` manifest (with `name`, `version`, `source`, `formats`, and `pieces` with optional `label` and `params`). Changes to `designs/` trigger `.github/workflows/deploy-designs.yml` on PRs (artifacts) and `main` (GitHub Releases).
 - **Documentation & preview image reminder:** Every PR modifying `designs/<project-name>/` is checked by `.github/scripts/check_design_docs.py`. Whenever you create or modify a `.sc`/`.json` design, always capture/update `designs/<project-name>/images/preview.png` (e.g. via SolidCraft `screenshot` at `960x640`) and keep `designs/<project-name>/README.md` up to date.
-- **Version bump reminder:** Whenever you modify an existing design or its `deploy.yml`, always bump `version` in `deploy.yml` (e.g. `0.0.1` → `0.0.2`); PR checks enforce this.
+- **Version bump & release link reminder:** Whenever you modify an existing design or its `deploy.yml`, always bump `version` in `deploy.yml` (e.g. `0.0.1` → `0.0.2`) **and** update the `<name>-v<version>` release link in `designs/<project-name>/README.md` and the root `README.md`; PR checks enforce both.

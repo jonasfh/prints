@@ -82,6 +82,10 @@ jobs:
             echo "has_changed_dirs=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Install Python dependencies
+        if: steps.changed.outputs.has_manifests == 'true' || steps.changed.outputs.has_changed_dirs == 'true'
+        run: python3 -m pip install --quiet pyyaml jsonschema
+
       - name: Verify design README and updated preview image
         if: steps.changed.outputs.has_changed_dirs == 'true' && github.event_name == 'pull_request'
         run: |
@@ -94,10 +98,6 @@ jobs:
             --base "${{ github.event.pull_request.base.sha }}" \
             $skip_flag \
             ${{ steps.changed.outputs.changed_dirs }}
-
-      - name: Install Python dependencies
-        if: steps.changed.outputs.has_manifests == 'true'
-        run: python3 -m pip install --quiet pyyaml jsonschema
 
       - name: Verify version bump on changed designs
         if: steps.changed.outputs.has_manifests == 'true' && github.event_name == 'pull_request'

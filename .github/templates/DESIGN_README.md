@@ -16,9 +16,10 @@ Kort beskrivelse av delen, hva den brukes til og eventuelle referanser.
 - **Støtte (supports):** Nei / Ja
 - **Fyll (infill):** 15–20 %
 
-## Filer
-- Kildefil: [`<fil>.sc`](<fil>.sc)
-- Deploy-manifest: [`deploy.yml`](deploy.yml) *(hvis aktuelt)*
+## Filer og nedlasting
+- **Siste release (STL / 3MF):** [<name>-v<version>](https://github.com/jonasfh/prints/releases/tag/<name>-v<version>)
+- **Kildefil:** [`<fil>.sc`](<fil>.sc)
+- **Deploy-manifest:** [`deploy.yml`](deploy.yml)
 
 ## Bilder og referanser
 *(Valgfritt: ekstra vinkler, utviklingsbilder eller animert `images/gallery.webp`)*

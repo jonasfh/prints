@@ -28,8 +28,10 @@ Kortet monteres med A7670E-modulen og trykk-knappene opp, og USB-C/SIM-holderen 
 - **Støtte (supports):** Nei (alle overheng på klips og pinner er designet støttefritt)
 - **Vegger / fyll:** 3 perimetere (gir solide 1.2 mm klipsarmer), 20 % infill
 
-## Filer
-- Kildefil: [`lilygo-tcall-a7670-box.sc`](lilygo-tcall-a7670-box.sc)
+## Filer og nedlasting
+- **Siste release (STL / 3MF):** [lilygo-tcall-v0.0.1](https://github.com/jonasfh/prints/releases/tag/lilygo-tcall-v0.0.1)
+- **Kildefil:** [`lilygo-tcall-a7670-box.sc`](lilygo-tcall-a7670-box.sc)
+- **Deploy-manifest:** [`deploy.yml`](deploy.yml)
 
 ## Bilder og referanser
 Animert karusell av ferdig plattform, teknisk skisse og kretskort:

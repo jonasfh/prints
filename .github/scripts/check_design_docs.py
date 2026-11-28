@@ -9,6 +9,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import yaml
+
 IMAGE_LINK_RE = re.compile(r"!\[[^\]]*\]\(([^)]+)\)")
 IMAGE_EXTS = {".png", ".webp", ".jpg", ".jpeg", ".svg"}
 CAD_EXTS = {".sc", ".json"}
@@ -65,6 +67,22 @@ def check_design(
     for heading in REQUIRED_HEADINGS:
         if heading not in readme_text:
             errors.append(f"{readme_path}: missing required section '{heading}'.")
+
+    deploy_path = design_dir / "deploy.yml"
+    if not deploy_path.is_file():
+        deploy_path = design_dir / "deploy.yaml"
+    if not deploy_path.is_file():
+        errors.append(f"{design_dir}: missing required deploy.yml manifest.")
+    else:
+        deploy_data = yaml.safe_load(deploy_path.read_text(encoding="utf-8")) or {}
+        d_name = deploy_data.get("name")
+        d_ver = deploy_data.get("version")
+        if d_name and d_ver:
+            expected_tag = f"{d_name}-v{d_ver}"
+            if expected_tag not in readme_text:
+                errors.append(
+                    f"{readme_path}: must link to the current release tag '{expected_tag}' from {deploy_path.name}."
+                )
 
     referenced = extract_local_images(readme_text, design_dir)
     if not referenced:
