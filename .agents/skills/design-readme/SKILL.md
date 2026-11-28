@@ -18,7 +18,7 @@ Every design folder under `designs/<project-name>/` **must** have a `README.md` 
    - Ensure `## Filer og nedlasting` links to the exact release tag `<name>-v<version>` matching `deploy.yml`:
      `https://github.com/jonasfh/prints/releases/tag/<name>-v<version>`.
 3. **Update root `README.md`**:
-   - Add or update the row in the **Design i repoet** table with `Design`, `Beskrivelse`, `Kildefil`, `Dokumentasjon`, `Deploy-konfigurasjon`, and `Siste release`.
+   - Add or update the row in the **Design i repoet** table with `Bilde` (`<img src="designs/<project-name>/images/preview.png" width="96" alt="<project-name>">`), `Design`, `Beskrivelse`, `Kildefil`, `Dokumentasjon`, `Deploy-konfigurasjon`, and `Siste release`.
 4. **Verify**:
    ```bash
    python3 .github/scripts/check_design_docs.py --base origin/main designs/<project-name>
