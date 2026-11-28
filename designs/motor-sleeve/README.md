@@ -5,12 +5,12 @@
 ## Beskrivelse
 Todelt hylse med sammenlåsende fingre og kulelåser for en gammel **Johnson 9.9Hp utenbordsmotor fra 90-tallet**.
 
-Designet er parametrisk slik at indre diameter (`ID`) enkelt kan tilpasses ulike akslinger/rør via [`deploy.yml`](deploy.yml) (`14 mm` og `15 mm` varianter bygges automatisk).
+Designet er parametrisk slik at indre diameter (`ID`) enkelt kan tilpasses ulike akslinger/rør via [`deploy.yml`](deploy.yml) (`12 mm`, `13 mm`, `14 mm` og `15 mm` varianter bygges automatisk).
 
 ## Parametre
 | Parameter | Standardverdi | Beskrivelse |
 | --- | --- | --- |
-| `ID` | `14 mm` / `15 mm` | Indre diameter på hylsen (konfigurert per variant i `deploy.yml`) |
+| `ID` | `12–15 mm` | Indre diameter på hylsen (konfigurert per variant i `deploy.yml`) |
 
 ## Print-anbefalinger
 - **Materiale:** PETG, ASA eller Nylon (bør tåle fukt og utendørs bruk på båtmotor)
@@ -19,6 +19,6 @@ Designet er parametrisk slik at indre diameter (`ID`) enkelt kan tilpasses ulike
 - **Fyll (infill):** 30–50 % (mekanisk belastet del)
 
 ## Filer og nedlasting
-- **Siste release (STL / 3MF):** [motor-sleeve-v0.0.5](https://github.com/jonasfh/prints/releases/tag/motor-sleeve-v0.0.5)
+- **Siste release (STL / 3MF):** [motor-sleeve-v0.0.6](https://github.com/jonasfh/prints/releases/tag/motor-sleeve-v0.0.6)
 - **Kildefil:** [`motor-sleeve.sc`](motor-sleeve.sc)
 - **Deploy-manifest:** [`deploy.yml`](deploy.yml)
