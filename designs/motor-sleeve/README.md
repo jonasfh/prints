@@ -15,10 +15,10 @@ Designet er parametrisk slik at indre diameter (`ID`) enkelt kan tilpasses ulike
 ## Print-anbefalinger
 - **Materiale:** PETG, ASA eller Nylon (bør tåle fukt og utendørs bruk på båtmotor)
 - **Lagtykkelse:** 0.16–0.20 mm (for presis pasning i fingre og kulelåser)
-- **Støtte (supports):** Nei
+- **Støtte (supports):** Ja (eksporteres liggende på ryggen slik at støtte kun trengs på utsiden av røret, mens fingrene printes vertikalt uten støtte)
 - **Fyll (infill):** 30–50 % (mekanisk belastet del)
 
 ## Filer og nedlasting
-- **Siste release (STL / 3MF):** [motor-sleeve-v0.0.4](https://github.com/jonasfh/prints/releases/tag/motor-sleeve-v0.0.4)
+- **Siste release (STL / 3MF):** [motor-sleeve-v0.0.5](https://github.com/jonasfh/prints/releases/tag/motor-sleeve-v0.0.5)
 - **Kildefil:** [`motor-sleeve.sc`](motor-sleeve.sc)
 - **Deploy-manifest:** [`deploy.yml`](deploy.yml)

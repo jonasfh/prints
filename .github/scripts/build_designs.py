@@ -35,6 +35,25 @@ def build_command_script(
         )
 
     body = piece.get("body")
+    rotate = piece.get("rotate")
+    if rotate:
+        if not body:
+            raise ValueError("Piece 'rotate' requires 'body' to be specified.")
+        axes = ([1, 0, 0], [0, 1, 0], [0, 0, 1])
+        for axis, angle in zip(axes, rotate):
+            if float(angle) != 0.0:
+                commands.append(
+                    {
+                        "command": "solid.move",
+                        "params": {
+                            "bodies": [str(body)],
+                            "axis": axis,
+                            "angle": f"{angle} deg",
+                            "origin": [0, 0, 0],
+                        },
+                    }
+                )
+
     label = piece.get("label")
     name_parts = [design_name, str(version)]
     if body:
