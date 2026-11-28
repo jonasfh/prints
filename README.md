@@ -4,9 +4,10 @@ Samling av parametriske 3D-modeller og deler laget med **SolidCraft** for 3D-pri
 
 ## Design i repoet
 
-| Design | Beskrivelse | Kildefil | Deploy-konfigurasjon |
-| --- | --- | --- | --- |
-| `motor-sleeve` | Todelt hylse med sammenlåsende fingre og kulelåser for rund aksling | [`motor-sleeve.sc`](designs/motor-sleeve/motor-sleeve.sc) | [`deploy.yml`](designs/motor-sleeve/deploy.yml) |
+| Design | Beskrivelse | Kildefil | Dokumentasjon | Deploy-konfigurasjon | Siste release |
+| --- | --- | --- | --- | --- | --- |
+| `motor-sleeve` | Todelt hylse med sammenlåsende fingre og kulelåser for gammel Johnson 9.9Hp utenbordsmotor (90-tallet) | [`motor-sleeve.sc`](designs/motor-sleeve/motor-sleeve.sc) | [`README.md`](designs/motor-sleeve/README.md) | [`deploy.yml`](designs/motor-sleeve/deploy.yml) | [`v0.0.4`](https://github.com/jonasfh/prints/releases/tag/motor-sleeve-v0.0.4) |
+| `lilygo-tcall` | Monteringsplattform for LilyGo T-Call A7670 med styrepinner, snap-klips, M3-festehull og hex-utsparing | [`lilygo-tcall-a7670-box.sc`](designs/lilygo-tcall/lilygo-tcall-a7670-box.sc) | [`README.md`](designs/lilygo-tcall/README.md) | [`deploy.yml`](designs/lilygo-tcall/deploy.yml) | [`v0.0.1`](https://github.com/jonasfh/prints/releases/tag/lilygo-tcall-v0.0.1) |
 
 ---
 
@@ -16,11 +17,20 @@ Samling av parametriske 3D-modeller og deler laget med **SolidCraft** for 3D-pri
 .
 ├── .github/
 │   ├── schemas/deploy.schema.json       # JSON Schema for validering av deploy.yml
-│   ├── scripts/build_designs.py         # Byggeskript som kjører solidcraft-cli
+│   ├── scripts/
+│   │   ├── build_designs.py             # Byggeskript som kjører solidcraft-cli
+│   │   ├── check_design_docs.py         # PR-sjekk av README.md og oppdaterte bilder
+│   │   ├── check_version_bump.py        # PR-sjekk av SemVer-bump i deploy.yml
+│   │   └── make_gallery.py              # Lager animert .webp-karusell av bilder
+│   ├── templates/DESIGN_README.md       # Felles README-mal for alle design
 │   └── workflows/deploy-designs.yml     # GitHub Action for PR-artefakter og Releases
 ├── designs/
 │   └── <prosjektnavn>/
+│       ├── images/
+│       │   ├── preview.png              # Hovedbilde av 3D-designet
+│       │   └── gallery.webp             # Valgfri animert bildekarusell
 │       ├── <del>.sc                     # Parametrisk kildefil i SolidCraft
+│       ├── README.md                    # Dokumentasjon basert på DESIGN_README.md
 │       └── deploy.yml                   # Deklarativ eksport- og versjonskonfigurasjon
 ├── AGENTS.md                            # Instruksjoner for AI-agenter (SolidCraft MCP)
 ├── LICENSE                              # CC0 1.0 Universal

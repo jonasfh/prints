@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../.github/schemas/deploy.schema.json
+name: lilygo-tcall
+version: 0.0.1
+source: lilygo-tcall-a7670-box.sc
+formats:
+  - stl
+  - 3mf
+pieces:
+  - body: Box
+    params:
+      pin_fit: .05 mm
