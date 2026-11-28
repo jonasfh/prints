@@ -13,6 +13,8 @@ import subprocess
 import sys
 import tempfile
 import time
+import xml.etree.ElementTree as ET
+import zipfile
 from pathlib import Path
 from typing import Any, Iterator
 
@@ -187,6 +189,55 @@ def _format_setting_value(val: Any) -> str:
     return str(val)
 
 
+def get_printer_output_format(printer_name: str, config: dict[str, Any]) -> str:
+    """Return configured output format ('gcode' or 'ufp') for a printer preset."""
+    preset = (config.get("printers") or {}).get(printer_name) or {}
+    fmt = str(preset.get("format") or "gcode").lower().lstrip(".")
+    if fmt not in ("gcode", "ufp"):
+        raise ValueError(f"Unsupported slice output format '{fmt}' for printer '{printer_name}'")
+    return fmt
+
+
+def package_ufp(gcode_path: Path, ufp_path: Path) -> None:
+    """Package a G-code file into an UltiMaker Format Package (.ufp) OPC archive."""
+    types_el = ET.Element(
+        "Types",
+        xmlns="http://schemas.openxmlformats.org/package/2006/content-types",
+    )
+    ET.SubElement(
+        types_el,
+        "Default",
+        Extension="rels",
+        ContentType="application/vnd.openxmlformats-package.relationships+xml",
+    )
+    ET.SubElement(
+        types_el,
+        "Default",
+        Extension="gcode",
+        ContentType="text/x-gcode",
+    )
+    content_types_xml = ET.tostring(types_el, encoding="utf-8", xml_declaration=True)
+
+    rels_el = ET.Element(
+        "Relationships",
+        xmlns="http://schemas.openxmlformats.org/package/2006/relationships",
+    )
+    ET.SubElement(
+        rels_el,
+        "Relationship",
+        Id="rel0",
+        Target="/3D/model.gcode",
+        Type="http://schemas.ultimaker.org/package/2018/relationships/gcode",
+    )
+    rels_xml = ET.tostring(rels_el, encoding="utf-8", xml_declaration=True)
+
+    ufp_path.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(ufp_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("[Content_Types].xml", content_types_xml)
+        zf.writestr("_rels/.rels", rels_xml)
+        zf.write(gcode_path, arcname="3D/model.gcode")
+
+
 def slice_stl(
     stl_path: Path,
     output_gcode: Path,
@@ -197,10 +248,11 @@ def slice_stl(
     settings_override: dict[str, Any] | None = None,
     verbose: bool = False,
 ) -> dict[str, Any]:
-    """Slice a single STL file with CuraEngine and return summary metadata."""
+    """Slice a single STL file with CuraEngine and package as .gcode or .ufp."""
     defs_dir, extruders_dir = find_resources_dirs(appdir)
     printers = config.get("printers") or {}
     preset = printers.get(printer_name)
+    output_format = get_printer_output_format(printer_name, config)
 
     if preset:
         def_file = defs_dir / preset["definition"]
@@ -226,39 +278,54 @@ def slice_stl(
 
     output_gcode.parent.mkdir(parents=True, exist_ok=True)
 
-    engine_args = [
-        "slice",
-        "-d",
-        f"{defs_dir}:{extruders_dir}",
-        "-j",
-        str(def_file),
-        "-e0",
-        "-j",
-        str(ext_file),
-    ]
-    for key, val in merged_settings.items():
-        engine_args.extend(["-s", f"{key}={_format_setting_value(val)}"])
-    engine_args.extend(["-l", str(stl_path), "-o", str(output_gcode)])
-
-    cmd = build_cura_engine_cmd(appdir, engine_bin, engine_args)
-    start = time.monotonic()
-    proc = subprocess.run(cmd, capture_output=True, text=True)
-    elapsed = time.monotonic() - start
-
-    combined_output = (proc.stdout or "") + "\n" + (proc.stderr or "")
-    if verbose:
-        print(combined_output)
-
-    if proc.returncode != 0:
-        raise RuntimeError(
-            f"CuraEngine failed (exit {proc.returncode}) for {stl_path.name} [{printer_name}]:\n"
-            f"{combined_output.strip()}"
+    with tempfile.TemporaryDirectory(prefix="cura-gcode-") as tmp_gcode_dir:
+        engine_gcode_path = (
+            Path(tmp_gcode_dir) / "model.gcode"
+            if output_format == "ufp"
+            else output_gcode
         )
+
+        engine_args = [
+            "slice",
+            "-d",
+            f"{defs_dir}:{extruders_dir}",
+            "-j",
+            str(def_file),
+            "-e0",
+            "-j",
+            str(ext_file),
+        ]
+        for key, val in merged_settings.items():
+            engine_args.extend(["-s", f"{key}={_format_setting_value(val)}"])
+        engine_args.extend(["-l", str(stl_path), "-o", str(engine_gcode_path)])
+
+        cmd = build_cura_engine_cmd(appdir, engine_bin, engine_args)
+        start = time.monotonic()
+        proc = subprocess.run(cmd, capture_output=True, text=True)
+        elapsed = time.monotonic() - start
+
+        combined_output = (proc.stdout or "") + "\n" + (proc.stderr or "")
+        if verbose:
+            print(combined_output)
+
+        if proc.returncode != 0:
+            raise RuntimeError(
+                f"CuraEngine failed (exit {proc.returncode}) for {stl_path.name} [{printer_name}]:\n"
+                f"{combined_output.strip()}"
+            )
+
+        if not engine_gcode_path.is_file() or engine_gcode_path.stat().st_size == 0:
+            raise RuntimeError(
+                f"CuraEngine did not produce a valid G-code file at {engine_gcode_path}.\n"
+                f"{combined_output.strip()}"
+            )
+
+        if output_format == "ufp":
+            package_ufp(engine_gcode_path, output_gcode)
 
     if not output_gcode.is_file() or output_gcode.stat().st_size == 0:
         raise RuntimeError(
-            f"CuraEngine did not produce a valid G-code file at {output_gcode}.\n"
-            f"{combined_output.strip()}"
+            f"Slicer did not produce a valid {output_format.upper()} file at {output_gcode}."
         )
 
     print_time = None
@@ -271,7 +338,9 @@ def slice_stl(
 
     return {
         "stl": str(stl_path),
+        "output": str(output_gcode),
         "gcode": str(output_gcode),
+        "format": output_format,
         "printer": printer_name,
         "size_bytes": output_gcode.stat().st_size,
         "print_time": print_time,
@@ -344,10 +413,11 @@ def slice_from_manifest(
             merged_override.update(cli_settings)
 
         for printer in printers:
-            out_gcode = design_dir / "gcode" / printer / f"{stem}-{printer}.gcode"
+            fmt = get_printer_output_format(printer, config)
+            out_path = design_dir / fmt / printer / f"{stem}-{printer}.{fmt}"
             res = slice_stl(
                 stl_path=stl_path,
-                output_gcode=out_gcode,
+                output_gcode=out_path,
                 printer_name=printer,
                 appdir=appdir,
                 engine_bin=engine_bin,
@@ -420,7 +490,8 @@ def main(argv: list[str] | None = None) -> int:
         printers = config.get("printers") or {}
         print("Configured printer presets:")
         for key, info in printers.items():
-            print(f"  - {key}: {info.get('name', key)} ({info.get('definition')})")
+            fmt = info.get("format", "gcode")
+            print(f"  - {key}: {info.get('name', key)} ({info.get('definition')}, .{fmt})")
         return 0
 
     if not args.stl_files and not args.manifest:
@@ -464,12 +535,13 @@ def main(argv: list[str] | None = None) -> int:
                 if not stl_resolved.is_file():
                     raise FileNotFoundError(f"STL file not found: {stl_resolved}")
                 for printer in printers:
-                    out_dir = (args.out_dir or stl_resolved.parent / "gcode" / printer).resolve()
-                    out_gcode = out_dir / f"{stl_resolved.stem}-{printer}.gcode"
+                    fmt = get_printer_output_format(printer, config)
+                    out_dir = (args.out_dir or stl_resolved.parent / fmt / printer).resolve()
+                    out_path = out_dir / f"{stl_resolved.stem}-{printer}.{fmt}"
                     all_results.append(
                         slice_stl(
                             stl_path=stl_resolved,
-                            output_gcode=out_gcode,
+                            output_gcode=out_path,
                             printer_name=printer,
                             appdir=appdir,
                             engine_bin=engine_bin,
@@ -481,7 +553,7 @@ def main(argv: list[str] | None = None) -> int:
 
     for res in all_results:
         time_info = f" ({res['print_time']})" if res["print_time"] else ""
-        print(f"Sliced [{res['printer']}]: {res['gcode']}{time_info}")
+        print(f"Sliced [{res['printer']}]: {res.get('output') or res['gcode']}{time_info}")
     return 0
 
 
