@@ -11,6 +11,8 @@ Designet er parametrisk slik at indre diameter (`ID`) enkelt kan tilpasses ulike
 | Parameter | Standardverdi | Beskrivelse |
 | --- | --- | --- |
 | `ID` | `12–15 mm` | Indre diameter på hylsen (konfigurert per variant i `deploy.yml`) |
+| `detent_height` | `0.3 mm` | Hvor langt låsekulen (`Detent_Dimple`) stikker opp over fingerflaten |
+| `bump_offset` | `0.1 mm` | Hvor mye dypere `Detent_Bump` sitter sammenlignet med `Detent_Dimple` (klaring) |
 
 ## Print-anbefalinger
 - **Materiale:** PETG, ASA eller Nylon (bør tåle fukt og utendørs bruk på båtmotor)
@@ -19,6 +21,6 @@ Designet er parametrisk slik at indre diameter (`ID`) enkelt kan tilpasses ulike
 - **Fyll (infill):** 30–50 % (mekanisk belastet del)
 
 ## Filer og nedlasting
-- **Siste release (STL / 3MF):** [motor-sleeve-v0.0.6](https://github.com/jonasfh/prints/releases/tag/motor-sleeve-v0.0.6)
+- **Siste release (STL / 3MF):** [motor-sleeve-v0.0.7](https://github.com/jonasfh/prints/releases/tag/motor-sleeve-v0.0.7)
 - **Kildefil:** [`motor-sleeve.sc`](motor-sleeve.sc)
 - **Deploy-manifest:** [`deploy.yml`](deploy.yml)
