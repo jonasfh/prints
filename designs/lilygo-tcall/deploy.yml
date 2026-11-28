@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../.github/schemas/deploy.schema.json
 name: lilygo-tcall
-version: 0.0.1
+version: 0.0.2
 source: lilygo-tcall-a7670-box.sc
 formats:
   - stl
