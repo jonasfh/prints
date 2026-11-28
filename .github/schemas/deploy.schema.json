@@ -64,6 +64,15 @@
             "additionalProperties": {
               "type": ["string", "number"]
             }
+          },
+          "rotate": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "Optional Euler rotation in degrees [rx, ry, rz] applied around world X, Y, Z axes before exporting.",
+            "items": {
+              "type": "number"
+            }
           }
         }
       }
