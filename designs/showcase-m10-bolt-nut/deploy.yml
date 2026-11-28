@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../.github/schemas/deploy.schema.json
+name: showcase-m10-bolt-nut
+version: 0.0.1
+source: showcase-m10-bolt-nut.sc
+formats:
+  - stl
+  - 3mf
+slice:
+  printers:
+    - ultimaker2_plus
+    - ultimaker2_plus_connect
+  settings:
+    layer_height: 0.15
+    infill_sparse_density: 40
+    adhesion_type: brim
+    support_enable: false
+pieces:
+  - body: Bolt
+  - body: Nut
