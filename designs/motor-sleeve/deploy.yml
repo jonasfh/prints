@@ -10,9 +10,9 @@ pieces:
     label: inner_diameter_12mm
     rotate: [-90, 0, 0]
     params:
-      ID: 12 mm
-      finger_gap: 0.15 mm
-      finger_deg: 11 deg
+      ID: 12 mm # Indre diameter på motorhylsen.
+      finger_gap: 0.15 mm # Åpning mellom fingrene på motorhylsen.
+      finger_deg: 11 deg # Antall grader en finger er rotert. 12deg = ca 1.37mm
   - body: Half_A
     label: inner_diameter_13mm
     rotate: [-90, 0, 0]
