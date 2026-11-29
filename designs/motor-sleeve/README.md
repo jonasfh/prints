@@ -21,6 +21,6 @@ Designet er parametrisk slik at indre diameter (`ID`) enkelt kan tilpasses ulike
 - **Fyll (infill):** 30–50 % (mekanisk belastet del)
 
 ## Filer og nedlasting
-- **Siste release (STL / 3MF):** [motor-sleeve-v0.0.7](https://github.com/jonasfh/prints/releases/tag/motor-sleeve-v0.0.7)
+- **Siste release (STL / 3MF):** [motor-sleeve-v0.0.8](https://github.com/jonasfh/prints/releases/tag/motor-sleeve-v0.0.8)
 - **Kildefil:** [`motor-sleeve.sc`](motor-sleeve.sc)
 - **Deploy-manifest:** [`deploy.yml`](deploy.yml)
