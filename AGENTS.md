@@ -7,6 +7,8 @@ Instructions for AI agents working on 3D designs in this repository using **Soli
 General workflow, documentation, testing, and architecture conventions are shared via the `.agents/common-agent-instructions` submodule:
 
 - **[Workflow Guidelines](.agents/common-agent-instructions/WORKFLOW.md)**
+- **[Git Workflow & Safe Branching](.agents/common-agent-instructions/skills/git-workflow/SKILL.md)** (run before starting any new task: clean-tree check, `git fetch --prune`, `git checkout main`, `git pull --ff-only origin main`, and `<type>/<description>-<id>` branching)
+- **[Agent Submodule Workflow](.agents/common-agent-instructions/skills/submodule-workflow/SKILL.md)**
 - **[Documentation Standards](.agents/common-agent-instructions/DOCUMENTATION.md)**
 - **[Testing & Quality Assurance](.agents/common-agent-instructions/TESTING.md)**
 - **[Architecture Standards](.agents/common-agent-instructions/ARCHITECTURE.md)**
