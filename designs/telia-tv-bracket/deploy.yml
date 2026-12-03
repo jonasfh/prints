@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../.github/schemas/deploy.schema.json
+name: telia-tv-bracket
+version: 0.0.1
+source: telia-tv-bracket.sc
+formats:
+  - stl
+  - 3mf
+pieces:
+  - body: Telia_TV_Bracket
+    label: telia_tv_bracket
+    rotate: [180, 0, 0]
+    params:
+      right_lip: 3 mm
