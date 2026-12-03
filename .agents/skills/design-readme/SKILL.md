@@ -9,7 +9,7 @@ Every design folder under `designs/<project-name>/` **must** have a `README.md` 
 
 ## Procedure
 1. **Capture/update the main preview image (`images/preview.png`)**:
-   - Use SolidCraft `screenshot` (`{"source": "model", "width": 960, "height": 640}`) and save it to `designs/<project-name>/images/preview.png`.
+   - Follow `.agents/skills/design-preview/SKILL.md`: capture a `1920x1280` model render (`grid: false, axes: false`, preserving the user's view or using a low front-3/4 angle), tight-crop with `python3 .github/scripts/crop_preview.py designs/<project-name>/images/preview.png` to `960x640`, and visually inspect the result.
    - Always update `images/preview.png` whenever a `.sc` or `.json` file is created or modified (enforced by `.github/scripts/check_design_docs.py`).
 2. **Create/update `designs/<project-name>/README.md`**:
    - Follow `.github/templates/DESIGN_README.md` (in Norwegian).
