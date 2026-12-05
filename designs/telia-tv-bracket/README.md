@@ -6,7 +6,7 @@
 Parametrisk festebrakett i **6 flate deler uten behov for support** (`Right_Rail`, `Left_Rail`, 2× `Top_Crossbar` og 2× `Bottom_Clip_Bar`) for **Telia TV-boks** (`119.5 × 119.5 × 25.0 mm`), designet for å henge boksen flatt opp mot undersiden («taket») i en lav hylle uten å blokkere kabler bak eller foran:
 
 - **To sideskinner (`Right_Rail` / `Left_Rail`):** Printes **liggende flatt på yttersiden av sideveggen** (`4,0 mm` veggtykkelse). Dette gir null 90°-overheng og gjør sideveggene langt sterkere enn vertikal lagdeling.
-- **To topp-kryssbjelker med svalehalespor (`Top_Crossbar_Front` / `Top_Crossbar_Rear`):** Skyves vertikalt inn i svalehalespor i toppflensen (`0,2 mm` klaring) og holder høyre og venstre side i eksakt avstand (`120,5 mm`), samtidig som hylletaket låser dem på plass når braketten skrus fast.
+- **To topp-kryssbjelker med 15° Z-kilet svalehalespor (`Top_Crossbar_Front` / `Top_Crossbar_Rear`):** Settes inn **nedenfra** i svalehalesporene i toppflensen (`0,2 mm` klaring, 15° smalere øverst mot hylletaket). Det låser bredden til eksakt `120,5 mm` og hindrer den frie sideveggen i å sige nedover (`-Z`) uten støtte under. Printes opp-ned (`rotate: [180, 0, 0]`) med bredeste flate ned for 0 % support.
 - **To U-klips bunnstag (`Bottom_Clip_Bar_Front` / `Bottom_Clip_Bar_Rear`):** Griper rundt utsiden av sideveggene i bunnplanet med **45° skråskjærte låseknotter** (`2,0 mm` utstikk, `3,0 mm` høye) som klikker inn i rektangulære spor (`2,5 mm` dype) i sideveggene – helt uten support ved 3D-printing, og hindrer veggene i å sprike uten å ta plass inne i boksens høyde.
 - **Helt symmetrisk (venstre = høyre):** Kan monteres inntil enten høyre eller venstre sidevegg. Begge sider har **45° glideskinne** i hele lengden (`116 mm`) og en **62 × 24,5 mm portåpning** (`Y = 36–98 mm`) for fri tilgang til USB og Micro SD.
 - **Skruefester i hylletaket (begge sider):** **2 + 2 stk 4 mm senkehodehull** ytterst i forkant (`Y = 9 mm` og `19 mm`) for å skru rett opp i hylletaket.
@@ -42,6 +42,6 @@ Parametrisk festebrakett i **6 flate deler uten behov for support** (`Right_Rail
 - **Vegger / infill:** 5 vegger (gjør 4,0 mm sidevegger helt massive), 30 % gyroid infill, 1.0 mm topp/bunn.
 
 ## Filer og nedlasting
-- **Siste release (STL / 3MF):** [telia-tv-bracket-v1.0.4](https://github.com/jonasfh/prints/releases/tag/telia-tv-bracket-v1.0.4)
+- **Siste release (STL / 3MF):** [telia-tv-bracket-v1.0.5](https://github.com/jonasfh/prints/releases/tag/telia-tv-bracket-v1.0.5)
 - **Kildefil:** [`telia-tv-bracket.sc`](telia-tv-bracket.sc)
 - **Deploy-manifest:** [`deploy.yml`](deploy.yml)
