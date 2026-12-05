@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../.github/schemas/deploy.schema.json
 name: telia-tv-bracket
-version: 1.0.1
+version: 1.0.2
 source: telia-tv-bracket.sc
 formats:
   - stl
@@ -11,6 +11,6 @@ pieces:
     rotate: [180, 0, 0]
     params:
       right_lip: 3 mm
-      clearance_z: 1 mm
+      clearance_z: 0 mm
       gusset_size: 5 mm
       gusset_thick: 2 mm
