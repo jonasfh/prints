@@ -1,14 +1,54 @@
 # yaml-language-server: $schema=../../.github/schemas/deploy.schema.json
 name: telia-tv-bracket
-version: 1.0.3
+version: 1.0.4
 source: telia-tv-bracket.sc
 formats:
   - stl
   - 3mf
 pieces:
-  - body: Telia_TV_Bracket
-    label: telia_tv_bracket
-    rotate: [180, 0, 0]
+  - body: Right_Rail
+    label: right_rail
+    rotate: [0, 90, 0]
+    params:
+      right_lip: 4 mm
+      clearance_z: 0 mm
+      gusset_size: 5 mm
+      gusset_thick: 2 mm
+  - body: Left_Rail
+    label: left_rail
+    rotate: [0, -90, 0]
+    params:
+      right_lip: 4 mm
+      clearance_z: 0 mm
+      gusset_size: 5 mm
+      gusset_thick: 2 mm
+  - body: Top_Crossbar_Front
+    label: top_crossbar_front
+    rotate: [0, 0, 0]
+    params:
+      right_lip: 4 mm
+      clearance_z: 0 mm
+      gusset_size: 5 mm
+      gusset_thick: 2 mm
+  - body: Top_Crossbar_Rear
+    label: top_crossbar_rear
+    rotate: [0, 0, 0]
+    params:
+      right_lip: 4 mm
+      clearance_z: 0 mm
+      gusset_size: 5 mm
+      gusset_thick: 2 mm
+  - body: Bottom_Clip_Bar_Front
+    label: bottom_clip_bar_front
+    rotate: [90, 0, 0]
+    params:
+      right_lip: 4 mm
+      clearance_z: 0 mm
+      gusset_size: 5 mm
+      gusset_thick: 2 mm
+  - body: Bottom_Clip_Bar_Rear
+    label: bottom_clip_bar_rear
+    rotate: [90, 0, 0]
     params:
       right_lip: 4 mm
       clearance_z: 0 mm
