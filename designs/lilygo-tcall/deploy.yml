@@ -1,11 +1,17 @@
 # yaml-language-server: $schema=../../.github/schemas/deploy.schema.json
 name: lilygo-tcall
-version: 0.0.2
+version: 0.0.3
 source: lilygo-tcall-a7670-box.sc
 formats:
   - stl
   - 3mf
 pieces:
   - body: Box
+    label: base
+    params:
+      pin_fit: .05 mm
+  - body: Lid
+    label: lid
+    rotate: [180, 0, 0]
     params:
       pin_fit: .05 mm
