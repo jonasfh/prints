@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../.github/schemas/deploy.schema.json
 name: lilygo-t-sima7670e
-version: 0.0.1
+version: 0.0.2
 source: lilygo-t-sima7670e-holder.sc
 formats:
   - stl
   - 3mf
 pieces:
   - body: Holder
+    label: base
+    params:
+      pin_fit: .05 mm
+      standoff_H: 20 mm
+  - body: Lid
+    label: lid
+    rotate: [180, 0, 0]
     params:
       pin_fit: .05 mm
       standoff_H: 20 mm
