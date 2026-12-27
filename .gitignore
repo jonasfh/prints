@@ -2,3 +2,5 @@
 *.sc.bak
 dist/
 __pycache__
+
+.worktrees/
