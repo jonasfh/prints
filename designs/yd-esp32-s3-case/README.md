@@ -46,3 +46,8 @@ Kompakt, parametrisk todelt snap-fit-kabinett for **YD-ESP32-S3 (N16R8)** uten l
 - **Siste release (STL / 3MF):** [yd-esp32-s3-case-v0.0.1](https://github.com/jonasfh/prints/releases/tag/yd-esp32-s3-case-v0.0.1)
 - **Kildefil:** [`yd-esp32-s3-case.sc`](yd-esp32-s3-case.sc)
 - **Deploy-manifest:** [`deploy.yml`](deploy.yml)
+
+## Bilder og referanser
+Animert karusell av kabinettet og YD-ESP32-S3-kortet:
+
+![Bildegalleri](images/gallery.webp)
