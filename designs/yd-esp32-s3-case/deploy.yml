@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../.github/schemas/deploy.schema.json
+name: yd-esp32-s3-case
+version: 0.0.1
+source: yd-esp32-s3-case.sc
+formats:
+  - stl
+  - 3mf
+pieces:
+  - body: Base
+    label: base
+  - body: Lid
+    label: lid
+    rotate: [180, 0, 0]
