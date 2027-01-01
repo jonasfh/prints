@@ -13,7 +13,7 @@ Kompakt, parametrisk todelt snap-fit-kabinett for **YD-ESP32-S3 (N16R8)** uten l
 ### Lokk (`Lid`)
 - **Dobbel USB-C-utsparing:** To U-formede åpninger (`11,5 × 8,8 mm` ved `Y = ±7,05 mm`) helt ned til bunnkanten slik at lokket kan tas av og på med kablene koblet i.
 - **Tydelig RGB-LED-vindu med lysskjerm:** `Ø5,8 mm` åpning med `0,6 mm` `45°` fas rett over WS2812 RGB-LED-en (`20,5 mm` fra bunnkant, `Y = +5,49 mm`), kombinert med en `1,0 mm` sylindrisk **skjermkant** (`2,4 mm` ned mot kortet til `Z = 6,6 mm`) som skjermer bort strølys fra nærliggende status-LED-er.
-- **Integrerte trykk-klaffer (living hinges):** To `4,6 mm` brede fjærende klaffer med `1,0 mm` fleksibel godstykkelse og `Ø3,0 mm` innvendige trykktapper rett over **BOOT** (`27,4 mm` fra bunnkant, `Y = -5,52 mm`) og **RST** (`34,9 mm` fra bunnkant, `Y = -6,08 mm`) for enkel BLE-provisjonering uten verktøy.
+- **Integrerte trykk-klaffer (living hinges) med merking:** To `4,6 mm` brede fjærende klaffer med `1,4 mm` godstykkelse og `Ø3,0 mm` innvendige trykktapper rett over **BOOT** (`27,4 mm` fra bunnkant, `Y = -5,52 mm`) og **RST** (`34,9 mm` fra bunnkant, `Y = -6,08 mm`) for enkel BLE-provisjonering uten verktøy. Tydelig nedsenket (`0,4 mm`) **`BOOT`**- og **`RST`**-merking på toppflaten ved klaffene.
 - **Tynn antennesone (`0,8 mm`):** Innvendig utsparing i taket over PCB-antennen for minimal signaldemping.
 - **Innvendige hold-down-ribber:** Fire små ribber holder kretskortet stabilt på plass uten skruer.
 - **Print-klar eksport:** `Lid` roteres `180°` automatisk i `deploy.yml` slik at STL/3MF eksporteres ferdig orientert med toppen ned mot byggeplaten.
@@ -43,7 +43,7 @@ Kompakt, parametrisk todelt snap-fit-kabinett for **YD-ESP32-S3 (N16R8)** uten l
 - **Vegger / fyll:** 4 perimetere, 20 % infill
 
 ## Filer og nedlasting
-- **Siste release (STL / 3MF):** [yd-esp32-s3-case-v0.0.1](https://github.com/jonasfh/prints/releases/tag/yd-esp32-s3-case-v0.0.1)
+- **Siste release (STL / 3MF):** [yd-esp32-s3-case-v0.0.2](https://github.com/jonasfh/prints/releases/tag/yd-esp32-s3-case-v0.0.2)
 - **Kildefil:** [`yd-esp32-s3-case.sc`](yd-esp32-s3-case.sc)
 - **Deploy-manifest:** [`deploy.yml`](deploy.yml)
 
