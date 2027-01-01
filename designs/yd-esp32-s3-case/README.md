@@ -15,7 +15,7 @@ Kompakt, parametrisk todelt snap-fit-kabinett for **YD-ESP32-S3 (N16R8)** uten l
 - **Tydelig RGB-LED-vindu med lysskjerm:** `Ø5,8 mm` åpning med `0,6 mm` `45°` fas rett over WS2812 RGB-LED-en (`20,5 mm` fra bunnkant, `Y = +5,49 mm`), kombinert med en `1,0 mm` sylindrisk **skjermkant** (`2,4 mm` ned mot kortet til `Z = 6,6 mm`) som skjermer bort strølys fra nærliggende status-LED-er.
 - **Integrerte trykk-klaffer (living hinges):** To `4,6 mm` brede fjærende klaffer med `1,0 mm` fleksibel godstykkelse og `Ø3,0 mm` innvendige trykktapper rett over **BOOT** (`27,4 mm` fra bunnkant, `Y = -5,52 mm`) og **RST** (`34,9 mm` fra bunnkant, `Y = -6,08 mm`) for enkel BLE-provisjonering uten verktøy.
 - **Tynn antennesone (`0,8 mm`):** Innvendig utsparing i taket over PCB-antennen for minimal signaldemping.
-- **Innvendige hold-down-ribber:** Fire små ribber holder kretskortet stabilt på plass uten skruer.
+- **Innvendige hold-down-ribber:** Fire solide, veggforankrede ribber (`6,0 × 5,1 mm`) støtter ned mot kretskortets ytterkant uten skruer.
 - **Print-klar eksport:** `Lid` roteres `180°` automatisk i `deploy.yml` slik at STL/3MF eksporteres ferdig orientert med toppen ned mot byggeplaten.
 
 ## Parametre
