@@ -12,7 +12,7 @@ Kompakt, parametrisk todelt snap-fit-kabinett for **YD-ESP32-S3 (N16R8)** uten l
 
 ### Lokk (`Lid`)
 - **Dobbel USB-C-utsparing:** To U-formede åpninger (`11,5 × 8,8 mm` ved `Y = ±7,05 mm`) helt ned til bunnkanten slik at lokket kan tas av og på med kablene koblet i.
-- **Tydelig RGB-LED-vindu:** `Ø5,8 mm` åpning med `0,6 mm` `45°` fas rett over WS2812 RGB-LED-en (`20,5 mm` fra bunnkant, `Y = +5,49 mm`) for god synlighet fra flere vinkler.
+- **Tydelig RGB-LED-vindu med lysskjerm:** `Ø5,8 mm` åpning med `0,6 mm` `45°` fas rett over WS2812 RGB-LED-en (`20,5 mm` fra bunnkant, `Y = +5,49 mm`), kombinert med en `1,0 mm` sylindrisk **skjermkant** (`2,4 mm` ned mot kortet til `Z = 6,6 mm`) som skjermer bort strølys fra nærliggende status-LED-er.
 - **Integrerte trykk-klaffer (living hinges):** To `4,6 mm` brede fjærende klaffer med `1,0 mm` fleksibel godstykkelse og `Ø3,0 mm` innvendige trykktapper rett over **BOOT** (`27,4 mm` fra bunnkant, `Y = -5,52 mm`) og **RST** (`34,9 mm` fra bunnkant, `Y = -6,08 mm`) for enkel BLE-provisjonering uten verktøy.
 - **Tynn antennesone (`0,8 mm`):** Innvendig utsparing i taket over PCB-antennen for minimal signaldemping.
 - **Innvendige hold-down-ribber:** Fire små ribber holder kretskortet stabilt på plass uten skruer.
@@ -30,6 +30,7 @@ Kompakt, parametrisk todelt snap-fit-kabinett for **YD-ESP32-S3 (N16R8)** uten l
 | `btn_D` / `btn_H` / `btn_z` | `6.5` / `1.85` / `5.0 mm` | Diameter, utstikk og høydeplassering for trykknapper |
 | `usbc_y` / `usbc_W` / `usbc_H` | `7.05` / `11.5` / `8.8 mm` | Senteravstand, bredde og høyde på USB-C-utsparinger |
 | `led_x_usb` / `led_y` / `led_win_D` | `20.5` / `5.49` / `5.8 mm` | Plassering og diameter på RGB-LED-vindu |
+| `led_shield_wall` / `led_shield_drop` | `1.0` / `2.4 mm` | Veggtykkelse og høyde ned mot PCB på RGB-lysskjermen |
 | `boot_x_usb` / `boot_y` | `27.4` / `-5.52 mm` | Senterplassering for BOOT-knapp |
 | `rst_x_usb` / `rst_y` | `34.9` / `-6.08 mm` | Senterplassering for RST-knapp |
 | `ant_wall_T` | `0.8 mm` | Gjenværende veggtykkelse over PCB-antenne |
